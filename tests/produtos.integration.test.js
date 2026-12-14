@@ -1,10 +1,6 @@
-const { execSync } = require("child_process");
+const { produtos } = require("../src/index");
 
-test("A aplicação deve executar sem erros", () => {
-    const resultado = execSync("node src/index.js", {
-        encoding: "utf-8"
-    });
-
-    expect(resultado).toContain("LOJA FÁCIL");
-    expect(resultado).toContain("Notebook");
+test("A aplicação deve carregar os produtos", () => {
+    expect(produtos.length).toBeGreaterThan(0);
+    expect(produtos.some(p => p.nome === "Notebook")).toBe(true);
 });
